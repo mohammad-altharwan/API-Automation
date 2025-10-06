@@ -1,0 +1,225 @@
+{
+	"info": {
+		"_postman_id": "dde6e66d-f1a9-49d6-a184-4f5da21015eb",
+		"name": "Automation Assigment Api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48686371",
+		"_collection_link": "https://mohammadaltharwan-2871142.postman.co/workspace/Mohammad-Altharwan's-Workspace~02ad0157-16fa-4c7c-8596-de4be6e4c08a/collection/48686371-dde6e66d-f1a9-49d6-a184-4f5da21015eb?action=share&source=collection_link&creator=48686371"
+	},
+	"item": [
+		{
+			"name": "get book",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://rahulshettyacademy.com/Library/GetBook.php?ID={{bookID}}",
+					"protocol": "https",
+					"host": [
+						"rahulshettyacademy",
+						"com"
+					],
+					"path": [
+						"Library",
+						"GetBook.php"
+					],
+					"query": [
+						{
+							"key": "ID",
+							"value": "{{bookID}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add book",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let bookname = pm.variables.replaceIn('{{$randomJobType}}')\r",
+							"let isbn = pm.variables.replaceIn('{{$randomInt}}')*25\r",
+							"let aisle = pm.variables.replaceIn('{{$randomInt}}') * 10\r",
+							"let authorname = pm.variables.replaceIn('{{$randomFullName}}')\r",
+							"\r",
+							"pm.collectionVariables.set('bookName', bookname)\r",
+							"pm.collectionVariables.set('Isbn', isbn)\r",
+							"pm.collectionVariables.set('Aisle', aisle)\r",
+							"pm.collectionVariables.set('AuthorName', authorname)\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let myresponse = pm.response.json();\r",
+							"pm.collectionVariables.set(\"bookID\", myresponse.ID);\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"\r",
+							"});\r",
+							"pm.test(\"successfully added should be there in response body\", function () {\r",
+							"    pm.expect(myresponse.Msg).to.eql(\"successfully added\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"name\":\"{{bookName}}\",\r\n\"isbn\":\"{{Isbn}}\",\r\n\"aisle\":\"{{Aisle}}\",\r\n\"author\":\"{{AuthorName}}\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://rahulshettyacademy.com/Library/Addbook.php",
+					"protocol": "https",
+					"host": [
+						"rahulshettyacademy",
+						"com"
+					],
+					"path": [
+						"Library",
+						"Addbook.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete book",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Book Deleted Successfully\", function () {\r",
+							"    pm.expect(pm.response.json().msg).to.eql(\"book is successfully deleted\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"ID\" : \"{{bookID}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://rahulshettyacademy.com/Library/DeleteBook.php",
+					"protocol": "https",
+					"host": [
+						"rahulshettyacademy",
+						"com"
+					],
+					"path": [
+						"Library",
+						"DeleteBook.php"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "bookName",
+			"value": ""
+		},
+		{
+			"key": "Isbn",
+			"value": ""
+		},
+		{
+			"key": "Aisle",
+			"value": ""
+		},
+		{
+			"key": "AuthorName",
+			"value": ""
+		},
+		{
+			"key": "bookID",
+			"value": ""
+		}
+	]
+}
